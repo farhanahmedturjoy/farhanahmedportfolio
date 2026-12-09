@@ -2897,21 +2897,6 @@ html body .topology .workflow p b{
 <section class="contact" id="contact"><div class="wrap contactgrid"><span class="kicker">08 — Contact</span><div><h2>Good work<br>starts with <em>a hello.</em></h2><p>Interested in IT Support, NOC, Network Support, and ISP Operations roles. Let’s connect.</p><div class="actions"><a class="btn primary" href="mailto:farhanahmedturjoy@gmail.com">Email Farhan ↗</a><a class="btn" href="tel:+8801865121692">Call 01865121692 ↗</a><a class="btn" href="https://www.linkedin.com/in/farhanahmedcse/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a class="btn" href="https://www.facebook.com/tr.turjoy.2025/" target="_blank" rel="noreferrer">Facebook ↗</a></div><a class="email" href="mailto:farhanahmedturjoy@gmail.com">farhanahmedturjoy@gmail.com</a></div></div></section>
 </main>
 
-<div class="music-player" id="musicPlayer">
-  <button class="music-open" id="musicOpen" type="button" aria-label="Open optional background music controls" title="Optional background music">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-  </button>
-  <div class="music-panel" id="musicPanel" aria-label="Background music controls">
-    <button class="music-toggle" id="musicToggle" type="button" aria-label="Play background music" title="Play background music">
-      <svg id="musicPlayIcon" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.8c0-.7.8-1.1 1.4-.7l9 5.9a1.2 1.2 0 0 1 0 2L7.4 17c-.6.4-1.4 0-1.4-.7V3.8Z"/></svg>
-    </button>
-    <div class="music-meta"><strong>Network pulse</strong><span id="musicStatus">Music is off</span></div>
-    <input class="music-volume" id="musicVolume" type="range" min="0" max="1" step="0.01" value="0.08" aria-label="Music volume" title="Music volume">
-    <button class="music-close" id="musicClose" type="button" aria-label="Close music controls" title="Close">×</button>
-  </div>
-  <audio id="portfolioMusic" src="https://wsos.app/media/music/slow-tide.m4a" preload="none" loop></audio>
-</div>
-
 <aside class="side-scroll" id="sideScroll" aria-label="Page section navigation">
   <span class="side-scroll-label">SCROLL</span>
   <div class="side-scroll-track"><span class="side-scroll-progress" id="sideScrollProgress"></span></div>
@@ -3079,62 +3064,6 @@ if(document.fonts&&document.fonts.ready){document.fonts.ready.then(()=>{updateSi
 updateSideScroll();
 
 
-/* Optional chill background music. The control stays tucked away until opened. */
-(()=>{
-  const audio=document.getElementById("portfolioMusic");
-  const player=document.getElementById("musicPlayer");
-  const open=document.getElementById("musicOpen");
-  const close=document.getElementById("musicClose");
-  const toggle=document.getElementById("musicToggle");
-  const volume=document.getElementById("musicVolume");
-  const status=document.getElementById("musicStatus");
-  const playIcon='<path d="M6 3.8c0-.7.8-1.1 1.4-.7l9 5.9a1.2 1.2 0 0 1 0 2L7.4 17c-.6.4-1.4 0-1.4-.7V3.8Z"/>';
-  const pauseIcon='<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3h1A1.5 1.5 0 0 1 9 4.5v11A1.5 1.5 0 0 1 7.5 17h-1A1.5 1.5 0 0 1 5 15.5v-11Zm6 0A1.5 1.5 0 0 1 12.5 3h1A1.5 1.5 0 0 1 15 4.5v11a1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5v-11Z"/>';
-  const icon=document.getElementById("musicPlayIcon");
-  audio.volume=Number(volume.value);
-  const render=playing=>{
-    icon.innerHTML=playing?pauseIcon:playIcon;
-    toggle.setAttribute("aria-label",playing?"Pause background music":"Play background music");
-    toggle.title=playing?"Pause background music":"Play background music";
-    status.textContent=playing?"Playing":"Paused";
-  };
-  open.addEventListener("click",()=>{
-    player.classList.add("is-open");
-    open.setAttribute("aria-expanded","true");
-  });
-  close.addEventListener("click",()=>{
-    audio.pause();
-    render(false);
-    player.classList.remove("is-open");
-    open.setAttribute("aria-expanded","false");
-    open.focus();
-  });
-  toggle.addEventListener("click",async()=>{
-    if(toggle.disabled)return;
-    if(audio.paused){
-      toggle.disabled=true;
-      status.textContent="Starting…";
-      try{await audio.play();}
-      catch(error){status.textContent="Unable to play";render(false);}
-      finally{toggle.disabled=false;}
-    }else{
-      audio.pause();
-    }
-  });
-  audio.addEventListener("pause",()=>render(false));
-  audio.addEventListener("play",()=>render(true));
-  audio.addEventListener("waiting",()=>{status.textContent="Loading…";});
-  audio.addEventListener("playing",()=>render(true));
-  volume.addEventListener("input",()=>{audio.volume=Number(volume.value);});
-  audio.addEventListener("error",()=>{status.textContent="Track unavailable";});
-  document.addEventListener("keydown",event=>{
-    if(event.key==="Escape"&&player.classList.contains("is-open")){
-      player.classList.remove("is-open");
-      open.setAttribute("aria-expanded","false");
-      open.focus();
-    }
-  });
-})();
 
 </script>
 
