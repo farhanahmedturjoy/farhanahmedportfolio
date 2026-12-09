@@ -171,19 +171,24 @@ header{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .equipment-item svg{width:16px;height:16px;fill:none;stroke:var(--red);stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
 @media(max-width:780px){.hero-equipment{gap:10px 14px;margin-top:16px;padding:11px 0}.equipment-item{font-size:9px}.equipment-item svg{width:15px;height:15px}}
 
-/* Floating chill music player */
-.music-player{position:fixed;right:24px;bottom:22px;z-index:30;display:flex;align-items:center;gap:12px;padding:10px 13px;background:rgba(27,30,32,.94);border:1px solid #555a5e;border-radius:999px;box-shadow:0 10px 32px #0006;color:#fffdf7;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font:11px "DM Mono",monospace}
-.music-toggle{width:36px;height:36px;border:0;border-radius:50%;display:grid;place-items:center;background:#e18468;color:#17191b;cursor:pointer;transition:transform .2s ease,background .2s ease}
-.music-toggle:hover{transform:scale(1.07);background:#ff9a7e}
-.music-toggle svg{width:15px;height:15px;fill:currentColor}
+/* Discreet, opt-in music control: collapsed until requested */
+.music-player{position:fixed;right:24px;bottom:24px;z-index:30;font:11px "DM Mono",monospace;color:#fffdf7}
+.music-open{width:42px;height:42px;border:1px solid #64736a;border-radius:50%;display:grid;place-items:center;background:#123d2b;color:#f5f3ed;box-shadow:0 8px 24px #0006;cursor:pointer;transition:transform .2s ease,background .2s ease}
+.music-open:hover{transform:translateY(-2px);background:#1b503a}
+.music-open svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.music-panel{display:none;align-items:center;gap:10px;padding:9px 11px;background:rgba(27,30,32,.97);border:1px solid #555a5e;border-radius:999px;box-shadow:0 10px 32px #0007;color:#fffdf7}
+.music-player.is-open .music-panel{display:flex}
+.music-player.is-open .music-open{display:none}
+.music-close{width:25px;height:25px;border:0;border-radius:50%;background:transparent;color:#c6c8c2;font-size:18px;line-height:1;cursor:pointer}
+.music-close:hover{color:#fff}
+.music-toggle{width:32px;height:32px;border:0;border-radius:50%;display:grid;place-items:center;background:#d8c49a;color:#17191b;cursor:pointer}
+.music-toggle svg{width:14px;height:14px;fill:currentColor}
 .music-meta{display:flex;flex-direction:column;gap:2px;min-width:82px}
 .music-meta strong{font-size:10px;letter-spacing:.06em;text-transform:uppercase}
 .music-meta span{font-size:9px;color:#c6c8c2}
-.music-volume{width:58px;height:3px;accent-color:#e18468;cursor:pointer}
-.music-player.is-playing .music-toggle{animation:musicPulse 2.2s ease-in-out infinite}
-@keyframes musicPulse{50%{box-shadow:0 0 0 6px #e1846822}}
-@media(max-width:780px){.music-player{right:12px;bottom:14px;padding:8px 10px;gap:9px}.music-meta{min-width:70px}.music-volume{width:45px}.music-toggle{width:34px;height:34px}}
-@media(prefers-reduced-motion:reduce){.music-player *{animation:none!important;transition:none!important}}
+.music-volume{width:52px;height:3px;accent-color:#d8c49a;cursor:pointer}
+@media(max-width:780px){.music-player{right:12px;bottom:14px}.music-open{width:38px;height:38px}.music-panel{gap:8px;padding:7px 9px}.music-meta{min-width:68px}.music-volume{width:42px}}
+@media(prefers-reduced-motion:reduce){.music-player *{transition:none!important;animation:none!important}}
 
 </style>
 <style id="deep-green-contact-contrast-and-smoothness-20261109">
@@ -2892,12 +2897,18 @@ html body .topology .workflow p b{
 <section class="contact" id="contact"><div class="wrap contactgrid"><span class="kicker">08 — Contact</span><div><h2>Good work<br>starts with <em>a hello.</em></h2><p>Interested in IT Support, NOC, Network Support, and ISP Operations roles. Let’s connect.</p><div class="actions"><a class="btn primary" href="mailto:farhanahmedturjoy@gmail.com">Email Farhan ↗</a><a class="btn" href="tel:+8801865121692">Call 01865121692 ↗</a><a class="btn" href="https://www.linkedin.com/in/farhanahmedcse/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a class="btn" href="https://www.facebook.com/tr.turjoy.2025/" target="_blank" rel="noreferrer">Facebook ↗</a></div><a class="email" href="mailto:farhanahmedturjoy@gmail.com">farhanahmedturjoy@gmail.com</a></div></div></section>
 </main>
 
-<div class="music-player" id="musicPlayer" aria-label="Background music player">
-  <button class="music-toggle" id="musicToggle" type="button" aria-label="Play background music" title="Play background music">
-    <svg id="musicPlayIcon" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.8c0-.7.8-1.1 1.4-.7l9 5.9a1.2 1.2 0 0 1 0 2L7.4 17c-.6.4-1.4 0-1.4-.7V3.8Z"/></svg>
+<div class="music-player" id="musicPlayer">
+  <button class="music-open" id="musicOpen" type="button" aria-label="Open optional background music controls" title="Optional background music">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
   </button>
-  <div class="music-meta"><strong>Quiet moments</strong><span id="musicStatus">Background music · off</span></div>
-  <input class="music-volume" id="musicVolume" type="range" min="0" max="1" step="0.01" value="0.18" aria-label="Music volume" title="Music volume">
+  <div class="music-panel" id="musicPanel" aria-label="Background music controls">
+    <button class="music-toggle" id="musicToggle" type="button" aria-label="Play background music" title="Play background music">
+      <svg id="musicPlayIcon" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.8c0-.7.8-1.1 1.4-.7l9 5.9a1.2 1.2 0 0 1 0 2L7.4 17c-.6.4-1.4 0-1.4-.7V3.8Z"/></svg>
+    </button>
+    <div class="music-meta"><strong>Quiet moments</strong><span id="musicStatus">Music is off</span></div>
+    <input class="music-volume" id="musicVolume" type="range" min="0" max="1" step="0.01" value="0.18" aria-label="Music volume" title="Music volume">
+    <button class="music-close" id="musicClose" type="button" aria-label="Close music controls" title="Close">×</button>
+  </div>
   <audio id="portfolioMusic" src="https://wsos.app/media/music/slow-tide.m4a" preload="none" loop></audio>
 </div>
 
@@ -3068,10 +3079,12 @@ if(document.fonts&&document.fonts.ready){document.fonts.ready.then(()=>{updateSi
 updateSideScroll();
 
 
-/* Optional chill background music. Playback starts only after the visitor presses play. */
+/* Optional chill background music. The control stays tucked away until opened. */
 (()=>{
   const audio=document.getElementById("portfolioMusic");
   const player=document.getElementById("musicPlayer");
+  const open=document.getElementById("musicOpen");
+  const close=document.getElementById("musicClose");
   const toggle=document.getElementById("musicToggle");
   const volume=document.getElementById("musicVolume");
   const status=document.getElementById("musicStatus");
@@ -3080,22 +3093,36 @@ updateSideScroll();
   const icon=document.getElementById("musicPlayIcon");
   audio.volume=Number(volume.value);
   const render=playing=>{
-    player.classList.toggle("is-playing",playing);
     icon.innerHTML=playing?pauseIcon:playIcon;
     toggle.setAttribute("aria-label",playing?"Pause background music":"Play background music");
     toggle.title=playing?"Pause background music":"Play background music";
-    status.textContent=playing?"Now playing · ambient":"Background music · off";
+    status.textContent=playing?"Now playing · ambient":"Music is off";
   };
+  open.addEventListener("click",()=>{
+    player.classList.add("is-open");
+    open.setAttribute("aria-expanded","true");
+  });
+  close.addEventListener("click",()=>{
+    player.classList.remove("is-open");
+    open.setAttribute("aria-expanded","false");
+  });
   toggle.addEventListener("click",async()=>{
     if(audio.paused){
       try{await audio.play();render(true);}
-      catch(error){status.textContent="Audio unavailable · try again";}
+      catch(error){status.textContent="Audio unavailable";}
     }else{audio.pause();render(false);}
   });
   audio.addEventListener("pause",()=>render(false));
   audio.addEventListener("play",()=>render(true));
   volume.addEventListener("input",()=>{audio.volume=Number(volume.value);});
   audio.addEventListener("error",()=>{status.textContent="Track unavailable";});
+  document.addEventListener("keydown",event=>{
+    if(event.key==="Escape"&&player.classList.contains("is-open")){
+      player.classList.remove("is-open");
+      open.setAttribute("aria-expanded","false");
+      open.focus();
+    }
+  });
 })();
 
 </script>
