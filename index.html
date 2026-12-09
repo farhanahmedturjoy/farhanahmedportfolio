@@ -3092,29 +3092,39 @@ updateSideScroll();
   const pauseIcon='<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3h1A1.5 1.5 0 0 1 9 4.5v11A1.5 1.5 0 0 1 7.5 17h-1A1.5 1.5 0 0 1 5 15.5v-11Zm6 0A1.5 1.5 0 0 1 12.5 3h1A1.5 1.5 0 0 1 15 4.5v11a1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5v-11Z"/>';
   const icon=document.getElementById("musicPlayIcon");
   audio.volume=Number(volume.value);
-  audio.playbackRate=1.16;
   const render=playing=>{
     icon.innerHTML=playing?pauseIcon:playIcon;
     toggle.setAttribute("aria-label",playing?"Pause background music":"Play background music");
     toggle.title=playing?"Pause background music":"Play background music";
-    status.textContent=playing?"Now playing · ambient":"Music is off";
+    status.textContent=playing?"Playing":"Paused";
   };
   open.addEventListener("click",()=>{
     player.classList.add("is-open");
     open.setAttribute("aria-expanded","true");
   });
   close.addEventListener("click",()=>{
+    audio.pause();
+    render(false);
     player.classList.remove("is-open");
     open.setAttribute("aria-expanded","false");
+    open.focus();
   });
   toggle.addEventListener("click",async()=>{
+    if(toggle.disabled)return;
     if(audio.paused){
-      try{await audio.play();render(true);}
-      catch(error){status.textContent="Audio unavailable";}
-    }else{audio.pause();render(false);}
+      toggle.disabled=true;
+      status.textContent="Starting…";
+      try{await audio.play();}
+      catch(error){status.textContent="Unable to play";render(false);}
+      finally{toggle.disabled=false;}
+    }else{
+      audio.pause();
+    }
   });
   audio.addEventListener("pause",()=>render(false));
   audio.addEventListener("play",()=>render(true));
+  audio.addEventListener("waiting",()=>{status.textContent="Loading…";});
+  audio.addEventListener("playing",()=>render(true));
   volume.addEventListener("input",()=>{audio.volume=Number(volume.value);});
   audio.addEventListener("error",()=>{status.textContent="Track unavailable";});
   document.addEventListener("keydown",event=>{
