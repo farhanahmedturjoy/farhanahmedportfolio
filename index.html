@@ -173,6 +173,28 @@ header{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 
 /* Discreet, opt-in music control: collapsed until requested */
 
+
+/* ISP + IT infrastructure overview — icon groups, not a sequential workflow */
+.infra-board{position:relative;padding:clamp(20px,3vw,36px);border:1px solid #46534f;border-radius:18px;background:linear-gradient(145deg,#202b29 0%,#171f1e 58%,#202a2d 100%);box-shadow:0 18px 48px rgba(0,0,0,.18);overflow:hidden}
+.infra-board:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.13;background-image:radial-gradient(#9eb5a8 1px,transparent 1px);background-size:22px 22px}
+.infra-group,.infra-divider,.infra-note{position:relative}
+.infra-group-head{display:flex;align-items:center;gap:15px;margin-bottom:22px}
+.infra-number{display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;border:1px solid #d98a70;border-radius:11px;color:#f0a58c;font:11px "DM Mono",monospace}
+.infra-eyebrow{font:9px "DM Mono",monospace;letter-spacing:.14em;color:#e99a7e;text-transform:uppercase}
+.infra-group-head h3{font-size:clamp(19px,2.5vw,26px);letter-spacing:-.045em;line-height:1.15;margin:5px 0 0;color:#fffdf7}
+.infra-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.infra-item{display:flex;align-items:center;gap:12px;min-width:0;min-height:76px;padding:13px 12px;border:1px solid #46544e;border-radius:12px;background:rgba(255,255,255,.025);transition:transform .22s ease,border-color .22s ease,background .22s ease}
+.infra-item:hover{transform:translateY(-3px);border-color:#d98a70;background:rgba(255,255,255,.055)}
+.infra-icon{display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;border:1px solid #59665f;border-radius:10px;color:#f0a58c;background:#293631}
+.infra-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.infra-copy{display:block;min-width:0}.infra-copy strong{display:block;font-size:12px;line-height:1.25;color:#fffdf7}.infra-copy small{display:block;margin-top:5px;font:9px/1.4 "DM Mono",monospace;color:#c2ccc5}
+.infra-divider{height:1px;margin:30px 0;background:linear-gradient(90deg,transparent,#59665f 12%,#59665f 88%,transparent)}
+.infra-note{display:flex;align-items:center;gap:9px;margin-top:26px;padding-top:17px;border-top:1px solid #46544e;font:9px "DM Mono",monospace;letter-spacing:.09em;color:#c2ccc5}
+.infra-live{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#9ac6a7;box-shadow:0 0 10px #9ac6a7}
+@media(max-width:900px){.infra-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.topology{padding-top:30px;padding-bottom:62px}.infra-board{padding:19px 14px;border-radius:14px}.infra-group-head{gap:11px;margin-bottom:17px}.infra-number{width:34px;height:34px;flex-basis:34px}.infra-eyebrow{font-size:8px;letter-spacing:.09em}.infra-group-head h3{font-size:19px}.infra-grid{gap:8px}.infra-item{min-height:70px;padding:10px 8px;gap:8px;border-radius:10px}.infra-icon{width:31px;height:31px;flex-basis:31px;border-radius:8px}.infra-icon svg{width:18px;height:18px}.infra-copy strong{font-size:10px}.infra-copy small{font-size:8px;margin-top:4px}.infra-divider{margin:23px 0}.infra-note{font-size:8px;line-height:1.5;margin-top:20px}}
+@media(prefers-reduced-motion:reduce){.infra-item{transition:none}}
+
 </style>
 <style id="deep-green-contact-contrast-and-smoothness-20261109">
 /* Deep forest-green contact section with high-contrast, readable content */
@@ -2841,28 +2863,37 @@ html body .topology .workflow p b{
 
 <section class="section topology" id="topology">
 <div class="wrap">
-  <div class="sectionhead reveal"><span class="kicker">05 — NETWORK FLOW</span><h2>One connected<br><em>infrastructure.</em></h2></div>
-  <div class="network-visual reveal">
-    <div class="network-caption"><span>ISP ACCESS NETWORK</span><span>01 / BROADBAND DELIVERY</span></div>
-    <div class="network-route" aria-label="Internet, core router, switch, OLT, splitter, ONU and customer router">
-      <div class="route-node"><span class="route-icon"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><path d="M5 16h22M16 5c4 4 5 7 5 11s-1 7-5 11c-4-4-5-7-5-11s1-7 5-11Z"/></svg></span><strong>Internet</strong><small>Upstream</small></div>
-      <span class="route-link"></span>
-      <div class="route-node"><span class="route-icon"><svg viewBox="0 0 32 32"><rect x="5" y="12" width="22" height="13" rx="3"/><path d="M10 12 8 5m14 7 2-7M10 18h2m4 0h2m4 0h1"/></svg></span><strong>Core router</strong><small>MikroTik</small></div>
-      <span class="route-link"></span>
-      <div class="route-node"><span class="route-icon"><svg viewBox="0 0 32 32"><rect x="3" y="10" width="26" height="14" rx="3"/><path d="M8 15h2m4 0h2m4 0h2m4 0h1M8 20h2m4 0h2m4 0h2m4 0h1"/></svg></span><strong>Switch</strong><small>VLAN · L2/L3</small></div>
-      <span class="route-link"></span>
-      <div class="route-node"><span class="route-icon"><svg viewBox="0 0 32 32"><rect x="7" y="3" width="18" height="26" rx="3"/><path d="M11 9h10v4H11zm0 8h10v3H11zm1 7h2m4 0h2"/></svg></span><strong>OLT</strong><small>GPON / EPON</small></div>
-      <span class="route-link"></span>
-      <div class="route-node"><span class="route-icon"><svg viewBox="0 0 32 32"><path d="M4 16h8m0 0 9-9m-9 9 9 0m-9 0 9 9"/><circle cx="12" cy="16" r="2.5"/><path d="M21 7h7m-7 9h7m-7 9h7"/></svg></span><strong>Splitter</strong><small>Fiber distribution</small></div>
-      <span class="route-link"></span>
-      <div class="route-node"><span class="route-icon"><svg viewBox="0 0 32 32"><rect x="4" y="11" width="24" height="14" rx="3"/><path d="M10 11V6m12 5V6M9 18h2m4 0h2m4 0h2"/></svg></span><strong>ONU / ONT</strong><small>Optical terminal</small></div>
-      <span class="route-link"></span>
-      <div class="route-node"><span class="route-icon"><svg viewBox="0 0 32 32"><rect x="4" y="15" width="24" height="11" rx="3"/><path d="M9 15 7 7m16 8 2-8M11 11a7 7 0 0 1 10 0"/></svg></span><strong>Customer</strong><small>Wi-Fi router</small></div>
+  <div class="sectionhead reveal"><span class="kicker">05 — TECHNICAL INFRASTRUCTURE</span><h2>ISP networks<br><em>&amp; IT systems.</em></h2></div>
+  <div class="infra-board reveal">
+    <div class="infra-group">
+      <div class="infra-group-head"><span class="infra-number">01</span><div><span class="infra-eyebrow">CONNECTIVITY &amp; NETWORK OPERATIONS</span><h3>ISP &amp; Network Operations</h3></div></div>
+      <div class="infra-grid">
+        <article class="infra-item"><span class="infra-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="12" width="24" height="13" rx="3"/><path d="M9 12 7 5m16 7 2-7M10 18h2m4 0h2m4 0h1"/></svg></span><span class="infra-copy"><strong>MikroTik & Routing</strong><small>WinBox · PPPoE</small></span></article>
+        <article class="infra-item"><span class="infra-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="9" width="26" height="15" rx="3"/><path d="M8 14h2m4 0h2m4 0h2m4 0h1M8 20h2m4 0h2m4 0h2m4 0h1"/></svg></span><span class="infra-copy"><strong>Switching</strong><small>Managed · L2 / L3</small></span></article>
+        <article class="infra-item"><span class="infra-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16h8m0 0 8-9m-8 9 8 0m-8 0 8 9"/><circle cx="12" cy="16" r="2.5"/><path d="M21 7h7m-7 9h7m-7 9h7"/></svg></span><span class="infra-copy"><strong>Fiber Access</strong><small>GPON · EPON</small></span></article>
+        <article class="infra-item"><span class="infra-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="3" width="18" height="26" rx="3"/><path d="M11 9h10v4H11zm0 8h10v3H11zm1 7h2m4 0h2"/></svg></span><span class="infra-copy"><strong>OLT & ONU</strong><small>PON status · Uptime</small></span></article>
+        <article class="infra-item"><span class="infra-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 9h24v14H4zM8 13h5m3 0h8M8 18h7m3 0h6"/></svg></span><span class="infra-copy"><strong>LAN & VLAN</strong><small>Network segmentation</small></span></article>
+        <article class="infra-item"><span class="infra-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="15" width="24" height="11" rx="3"/><path d="M9 15 7 7m16 8 2-8M11 11a7 7 0 0 1 10 0"/></svg></span><span class="infra-copy"><strong>Wi-Fi Systems</strong><small>Router · Mesh</small></span></article>
+        <article class="infra-item"><span class="infra-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="5" width="24" height="20" rx="2"/><path d="M8 20v-5l4-3 4 2 5-6 3 2M11 28h10m-5-3v3"/></svg></span><span class="infra-copy"><strong>Network Monitoring</strong><small>PRTG · The Dude</small></span></article>
+        <article class="infra-item"><span class="infra-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="10"/><path d="M6 16h20M16 6c4 4 5 7 5 10s-1 6-5 10c-4-4-5-7-5-10s1-6 5-10Z"/></svg></span><span class="infra-copy"><strong>Optical Diagnostics</strong><small>Signal levels · dBm</small></span></article>
+      </div>
     </div>
-    <div class="network-endpoints"><span class="endpoint-label">CONNECTED SERVICES</span><span>Wi-Fi</span><span>PC / LAN</span><span>CCTV</span><span>IP phone</span></div>
-    
+    <div class="infra-divider"></div>
+    <div class="infra-group">
+      <div class="infra-group-head"><span class="infra-number">02</span><div><span class="infra-eyebrow">WORKPLACE TECHNOLOGY &amp; USER SUPPORT</span><h3>IT Support &amp; Infrastructure</h3></div></div>
+      <div class="infra-grid">
+        <article class="infra-item"><span class="infra-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="5" width="24" height="17" rx="2"/><path d="M12 27h8m-4-5v5"/></svg></span><span class="infra-copy"><strong>PC & Workstations</strong><small>Setup · Troubleshooting</small></span></article>
+        <article class="infra-item"><span class="infra-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="8" width="24" height="17" rx="3"/><circle cx="16" cy="16.5" r="5"/><path d="M9 8l2-4h10l2 4"/></svg></span><span class="infra-copy"><strong>CCTV Systems</strong><small>Camera · NVR / DVR</small></span></article>
+        <article class="infra-item"><span class="infra-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="12" width="22" height="13" rx="2"/><path d="M8 12V7h16v5M9 17h14M10 21h12"/></svg></span><span class="infra-copy"><strong>Printers</strong><small>Installation · Support</small></span></article>
+        <article class="infra-item"><span class="infra-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="3" width="14" height="26" rx="3"/><path d="M13 8h6m-6 5h6m-6 5h6m-4 7h2"/></svg></span><span class="infra-copy"><strong>Biometric Devices</strong><small>Fingerprint attendance</small></span></article>
+        <article class="infra-item"><span class="infra-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 7h24v18H4zM8 12h16M8 17h10M8 21h7"/></svg></span><span class="infra-copy"><strong>IP Telephony</strong><small>IP phone setup</small></span></article>
+        <article class="infra-item"><span class="infra-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 6h20v14H6zM11 26h10m-5-6v6M10 11h12m-12 4h8"/></svg></span><span class="infra-copy"><strong>Office Networking</strong><small>Cabling · Connectivity</small></span></article>
+        <article class="infra-item"><span class="infra-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="10" r="5"/><path d="M6 27c1-6 4-9 10-9s9 3 10 9M13 10h6"/></svg></span><span class="infra-copy"><strong>Hardware Support</strong><small>Device diagnosis</small></span></article>
+        <article class="infra-item"><span class="infra-icon"><svg viewBox="0 0 32 32" aria-hidden="true">undefined</svg></span><span class="infra-copy"><strong>End-user Support</strong><small>Technical assistance</small></span></article>
+      </div>
+    </div>
+    <div class="infra-note"><span class="infra-live"></span> HANDS-ON EXPERIENCE ACROSS ISP OPERATIONS AND OFFICE IT ENVIRONMENTS</div>
   </div>
-  
 </div></section>
 <section class="section services" id="services"><div class="wrap">
   <div class="sectionhead reveal"><span class="kicker">06 — WHAT I CAN DELIVER</span><h2>From setup<br><em>to resolution.</em></h2></div>
