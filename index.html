@@ -201,6 +201,33 @@ header{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .services-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px}
 .service-item{padding:24px 0}
 @media(max-width:780px){.services-grid{grid-template-columns:1fr}}
+
+/* Make every contact method visibly interactive without enlarging the section. */
+html body .contact-redesign .contact-methods{gap:9px 12px}
+html body .contact-redesign .contact-method{
+  min-height:62px;padding:10px 11px;border:1px solid rgba(169,217,183,.32);
+  border-radius:10px;background:rgba(190,229,202,.045);
+  cursor:pointer;transition:background .18s ease,border-color .18s ease,transform .18s ease;
+}
+html body .contact-redesign .contact-method:hover{
+  color:#fff!important;border-color:#a9d9b7;background:rgba(190,229,202,.12);
+  transform:translateY(-2px);
+}
+html body .contact-redesign .contact-method:focus-visible{
+  outline:2px solid #bce5c7;outline-offset:3px;
+}
+html body .contact-redesign .contact-method>b{
+  display:grid;place-items:center;width:24px;height:24px;flex:0 0 24px;
+  border:1px solid rgba(169,217,183,.35);border-radius:50%;
+  color:#bce5c7;background:rgba(190,229,202,.07);font-size:13px;
+}
+html body .contact-redesign .contact-method:hover>b{
+  color:#09271c;background:#bce5c7;border-color:#bce5c7;
+}
+@media(max-width:430px){
+  html body .contact-redesign .contact-method{min-height:58px;padding:9px 10px}
+}
+
 </style>
 <style id="deep-green-contact-contrast-and-smoothness-20261109">
 /* Deep forest-green contact section with high-contrast, readable content */
