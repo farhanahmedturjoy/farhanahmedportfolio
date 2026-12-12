@@ -2904,6 +2904,119 @@ html body .project-grid-compact .tag{padding:3px 5px!important;font-size:7px!imp
 @media(max-width:900px){html body .project-grid-compact{grid-template-columns:repeat(2,minmax(0,1fr))!important}html body .project-grid-compact .project-card:last-child{grid-column:1/-1}html body .project-grid-compact .project-card:last-child .project-card-main{display:grid;grid-template-columns:1fr minmax(130px,.7fr);align-items:center}}
 @media(max-width:600px){html body section.projects{padding-top:42px!important;padding-bottom:44px!important}html body .project-grid-compact{grid-template-columns:1fr!important;gap:8px!important}html body .project-grid-compact .project-card{padding:10px!important;gap:7px!important}html body .project-grid-compact .project-card-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,.55fr)!important;align-items:center;gap:8px!important}html body .project-grid-compact .project-card:last-child .project-card-main{grid-template-columns:minmax(0,1fr) minmax(90px,.55fr)!important}html body .project-grid-compact .project-card h3{font-size:14px!important}html body .project-grid-compact .project-card p{font-size:9px!important}html body .project-grid-compact .project-visual{min-height:58px!important;max-height:58px!important}}
 </style>
+<style id="portfolio-clarity-and-visual-refresh-20261212">
+:root{--read:#f1f5f1;--muted:#cbd5ce;--mint:#8ed8bb;--mint-soft:#b5ead1;--edge:rgba(142,216,187,.24);--panel:#202a28}
+html body{color:var(--read);background:#171d1c;font-size:16px;line-height:1.65}
+html body p{color:var(--muted)}
+html body .wrap{width:min(1160px,calc(100% - 52px))}
+html body header{background:rgba(19,27,25,.96)!important;border-bottom:1px solid rgba(142,216,187,.22)!important}
+html body .links a{font-size:13px!important;color:#edf5ef!important;letter-spacing:.015em}
+html body .links a:hover{color:var(--mint)!important}
+html body .navnote{font-size:10px!important;color:#b7c9be!important}
+html body .hero{position:relative;isolation:isolate;background:radial-gradient(ellipse at 78% 22%,rgba(83,157,126,.17),transparent 34%),linear-gradient(135deg,#192320 0%,#171d1c 60%,#1c2925 100%)}
+html body .hero:after{content:"";position:absolute;z-index:-1;right:0;top:0;width:42%;height:100%;opacity:.16;pointer-events:none;background-image:linear-gradient(rgba(142,216,187,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(142,216,187,.16) 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(90deg,transparent,#000)}
+html body .hero h1{color:#f6faf6!important;text-shadow:0 8px 38px rgba(0,0,0,.22)}
+html body .hero h1 em,html body .sectionhead h2 em{color:var(--mint)!important}
+html body .kicker,html body .label{color:var(--mint-soft)!important;font-size:11px!important;letter-spacing:.15em!important}
+html body .small,html body .mono{font-size:10px!important;color:#c4d2c9!important}
+html body .hero-equipment{border-color:var(--edge)!important}
+html body .equipment-item{font-size:11px!important;color:#e2eee6!important}
+html body .ticker{border-top:1px solid var(--edge)!important;border-bottom:1px solid var(--edge)!important;background:#1b2723!important}
+html body .tickerline span{font-size:11px!important;color:#d7e7dc!important}
+html body section.section{position:relative;border-top:1px solid rgba(173,205,187,.12)}
+html body section#profile{background:linear-gradient(115deg,#1d2925,#1a2220 68%,#1c2925)}
+html body section.work{background:linear-gradient(115deg,#202b28,#1b2422 72%,#202b28)!important}
+html body section.projects{background:radial-gradient(ellipse at 50% 0%,rgba(74,143,111,.12),transparent 52%),#18211f!important}
+html body section#skills{background:linear-gradient(115deg,#1d2825,#202b28 50%,#1a2421)}
+html body section.topology{background:linear-gradient(145deg,#17211f,#1d2925 55%,#17211f)!important}
+html body section.services{background:linear-gradient(115deg,#202b28,#1a2421)!important}
+html body section.edu{background:linear-gradient(115deg,#1b2522,#202b28)!important}
+html body .sectionhead{margin-bottom:30px!important}
+html body .sectionhead h2{font-size:clamp(38px,5vw,62px)!important;line-height:.98!important;letter-spacing:-.035em!important;color:#f3f7f3!important}
+html body .aboutcopy{font-size:clamp(20px,2.3vw,28px)!important;line-height:1.45!important;color:#f1f6f1!important;max-width:850px}
+html body .aboutcopy span{color:#c8d8ce!important}
+html body .stats{gap:12px!important;margin-top:28px!important}
+html body .stat{padding:15px 16px!important;border:1px solid var(--edge)!important;border-radius:12px!important;background:linear-gradient(145deg,rgba(55,84,69,.38),rgba(29,43,37,.5))!important}
+html body .stat b{font-size:18px!important;color:var(--mint-soft)!important}
+html body .stat small{display:block;font-size:12px!important;line-height:1.5!important;color:#d1ded5!important;margin-top:4px}
+html body .workrow{padding:28px 0!important;border-color:rgba(179,211,191,.28)!important}
+html body .workmeta{font-size:13px!important;line-height:1.7!important;color:#c9d7ce!important}
+html body .workmeta b{font-size:14px!important;color:var(--mint-soft)!important}
+html body .company-mark{font-size:13px!important;color:#e9f3ec!important}
+html body .workbody h3{font-size:clamp(21px,2.4vw,28px)!important;color:#f6faf6!important;line-height:1.2!important}
+html body .workbody h4{font-size:12px!important;color:var(--mint)!important;letter-spacing:.08em!important}
+html body .workbody p{font-size:15px!important;line-height:1.8!important;color:#d5e0d8!important;max-width:760px}
+html body .worklist{font-size:12px!important;line-height:2!important;color:#d3e1d7!important}
+html body .project-intro{font-size:14px!important;line-height:1.7!important;color:#d1ddd5!important;max-width:680px;margin-bottom:22px!important}
+html body .project-grid-compact{gap:13px!important}
+html body .project-grid-compact .project-card{padding:15px!important;gap:12px!important;border:1px solid rgba(142,216,187,.25)!important;border-radius:13px!important;background:linear-gradient(145deg,#26342e,#1c2824 75%)!important;box-shadow:0 12px 28px rgba(0,0,0,.17)!important}
+html body .project-grid-compact .project-card:hover{border-color:rgba(142,216,187,.72)!important;box-shadow:0 18px 34px rgba(0,0,0,.28),0 0 24px rgba(98,184,143,.09)!important;transform:translateY(-4px)!important}
+html body .project-grid-compact .project-top .mono{font-size:9px!important;color:var(--mint-soft)!important;letter-spacing:.1em!important}
+html body .project-grid-compact .project-mark{font-size:11px!important;color:#d3e7d9!important}
+html body .project-grid-compact .project-card h3{font-size:19px!important;line-height:1.2!important;color:#f5faf6!important;margin:0 0 7px!important}
+html body .project-grid-compact .project-card p{font-size:13px!important;line-height:1.65!important;color:#d1ded5!important}
+html body .project-grid-compact .project-visual{min-height:82px!important;max-height:82px!important;border-color:rgba(142,216,187,.24)!important;background:radial-gradient(ellipse at center,rgba(88,167,125,.17),transparent 75%),#17231f!important}
+html body .project-grid-compact .project-visual .visual-label{font-size:7px!important;color:#c3e3d0!important}
+html body .project-grid-compact .tags{gap:6px!important}
+html body .project-grid-compact .tag{font-size:9px!important;padding:4px 7px!important;color:#e4f1e8!important;border-color:rgba(168,205,181,.38)!important;background:rgba(142,216,187,.06)!important}
+html body .skillgrid{gap:16px!important}
+html body .skill{padding:23px!important;border:1px solid rgba(142,216,187,.23)!important;border-radius:14px!important;background:linear-gradient(145deg,rgba(43,62,53,.76),rgba(27,38,33,.92))!important;box-shadow:0 12px 28px rgba(0,0,0,.13)!important}
+html body .skillnum{color:var(--mint)!important;font-size:12px!important}
+html body .skill h3{font-size:22px!important;color:#f5faf6!important}
+html body .skill p{font-size:14px!important;line-height:1.65!important;color:#d0ded5!important}
+html body .skill .tag{font-size:10px!important;padding:5px 8px!important;color:#e7f1e9!important;border-color:rgba(173,207,185,.4)!important}
+html body .infra-board{border-color:rgba(142,216,187,.3)!important;background:linear-gradient(145deg,#202f29,#17221e 58%,#1c2a28)!important;box-shadow:0 18px 42px rgba(0,0,0,.22)!important}
+html body .infra-group-head h3{font-size:clamp(21px,2.4vw,27px)!important}
+html body .infra-eyebrow{font-size:10px!important;color:var(--mint)!important}
+html body .infra-item{background:rgba(226,244,232,.045)!important;border-color:rgba(172,207,184,.27)!important}
+html body .infra-copy strong{font-size:13px!important;color:#f2f8f3!important}
+html body .infra-copy small{font:11px/1.45 "DM Mono",monospace!important;color:#c7d8cd!important}
+html body .eduitem h3{font-size:21px!important;color:#f4faf5!important}
+html body .eduitem p{font-size:14px!important;line-height:1.7!important;color:#d1ded5!important}
+html body .tag{font-size:10px!important}
+html body .contact{background:radial-gradient(ellipse at 85% 10%,rgba(113,180,143,.2),transparent 35%),linear-gradient(120deg,#123d2b,#0c3022 65%,#102b22)!important}
+html body .contact .kicker{font-size:11px!important;color:#bfe8ce!important}
+html body .contact p{font-size:16px!important;line-height:1.8!important;color:#e8f3eb!important}
+html body .contact .email{font-size:clamp(20px,3vw,29px)!important;color:#e8d8ad!important}
+html body .footer{font-size:12px!important}
+html body a:focus-visible,html body button:focus-visible{outline:2px solid var(--mint)!important;outline-offset:4px!important}
+@media(max-width:900px){
+ html body .wrap{width:min(100% - 38px,760px)}
+ html body .sectionhead{margin-bottom:24px!important}
+ html body .project-grid-compact{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ html body .project-grid-compact .project-card:last-child{grid-column:1/-1}
+ html body .project-grid-compact .project-card:last-child .project-card-main{display:grid;grid-template-columns:1fr minmax(150px,.7fr);align-items:center}
+ html body .infra-copy strong{font-size:12px!important}
+}
+@media(max-width:600px){
+ html body .wrap{width:calc(100% - 32px)}
+ html body .sectionhead h2{font-size:clamp(36px,10vw,46px)!important}
+ html body .aboutcopy{font-size:20px!important}
+ html body .stat{padding:12px!important}
+ html body .stat b{font-size:16px!important}
+ html body .stat small{font-size:11px!important}
+ html body .workrow{padding:22px 0!important}
+ html body .workbody p{font-size:14px!important;line-height:1.75!important}
+ html body .worklist{font-size:11px!important}
+ html body .project-intro{font-size:13px!important}
+ html body .project-grid-compact{grid-template-columns:1fr!important;gap:10px!important}
+ html body .project-grid-compact .project-card{padding:13px!important;gap:10px!important}
+ html body .project-grid-compact .project-card-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(105px,.58fr)!important;align-items:center;gap:10px!important}
+ html body .project-grid-compact .project-card h3{font-size:17px!important}
+ html body .project-grid-compact .project-card p{font-size:12px!important;line-height:1.55!important}
+ html body .project-grid-compact .project-visual{min-height:70px!important;max-height:70px!important}
+ html body .project-grid-compact .project-top .mono{font-size:8px!important}
+ html body .project-grid-compact .tag{font-size:9px!important}
+ html body .skill{padding:17px!important}
+ html body .skill h3{font-size:19px!important}
+ html body .skill p{font-size:13px!important}
+ html body .skill .tag{font-size:9px!important}
+ html body .infra-copy strong{font-size:11px!important}
+ html body .infra-copy small{font-size:9px!important}
+ html body .contact p{font-size:14px!important}
+}
+@media(prefers-reduced-motion:reduce){html body .project-grid-compact .project-card,html body .infra-item{transition:none!important}}
+</style>
 </head>
 <body>
 <header><div class="wrap"><nav><a class="logo" href="#home">F<b>.</b>A</a><button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="siteLinks"><span></span><span></span><span></span></button><div class="links" id="siteLinks"><a href="#profile">Profile</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Capabilities</a><a href="#services">Services</a><a href="#education">Education</a><a href="#contact">Contact ↗</a></div><span class="navnote small">PORTFOLIO / 2026</span></nav></div></header>
